@@ -62,7 +62,7 @@ export default function Contact() {
           style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}
         >
           <a
-            href="mailto:ramirezosorios92@gmail.com"
+            href="mailto:diegoarc.dev@gmail.com"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

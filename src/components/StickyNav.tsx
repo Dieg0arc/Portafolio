@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link, useLocation } from 'react-router-dom'
 import { EASE, navItems as links } from '../lib/constants'
 
 export default function StickyNav() {
-  const [visible, setVisible] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const visible = pathname !== '/' || scrolled
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > window.innerHeight * 0.6)
+      setScrolled(window.scrollY > window.innerHeight * 0.6)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -31,19 +34,18 @@ export default function StickyNav() {
             zIndex: 100,
           }}
         >
-          <div style={{
+          <div className="site-nav" style={{
             display: 'flex',
             alignItems: 'center',
             gap: '0.25rem',
-            backgroundColor: 'rgba(12,11,9,0.85)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
+            backgroundColor: 'rgba(12,11,9,0.94)',
             border: '1px solid rgba(237,234,219,0.1)',
             borderRadius: '999px',
             padding: '0.4rem 0.5rem',
           }}>
-            <a
-              href="#"
+            <Link
+              to="/"
+              className="site-nav-home"
               style={{
                 fontFamily: '"Bricolage Grotesque", sans-serif',
                 fontWeight: 700,
@@ -56,11 +58,12 @@ export default function StickyNav() {
               }}
             >
               DR
-            </a>
+            </Link>
             {links.map(link => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
+                className="site-nav-link"
                 style={{
                   color: 'rgba(237,234,219,0.55)',
                   textDecoration: 'none',
@@ -81,12 +84,13 @@ export default function StickyNav() {
                 }}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a
               href="https://github.com/Dieg0arc"
               target="_blank"
               rel="noopener noreferrer"
+              className="site-nav-gh"
               style={{
                 color: '#000',
                 background: '#edeadb',

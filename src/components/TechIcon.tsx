@@ -6,7 +6,7 @@ interface TechIconProps {
 // Algunos colores de marca oficiales son negro puro (Three.js, OpenJDK) o casi
 // (GitHub) — invisibles sobre el fondo oscuro de la tile. Si el color es
 // demasiado oscuro, se usa un color neutro claro en su lugar.
-function readableColor(hex: string) {
+export function readableColor(hex: string) {
   const r = parseInt(hex.slice(0, 2), 16)
   const g = parseInt(hex.slice(2, 4), 16)
   const b = parseInt(hex.slice(4, 6), 16)

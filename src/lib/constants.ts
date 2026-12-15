@@ -1,9 +1,10 @@
 export const EASE = [0.16, 1, 0.3, 1] as const
 
 export const navItems = [
-  { label: 'Sobre mí', href: '#about' },
-  { label: 'Proyectos', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Logros', href: '#certificates' },
-  { label: 'Contacto', href: '#contact' },
+  { label: 'Jarvis', href: '/jarvis' },
+  { label: 'Sobre mí', href: '/sobre-mi' },
+  { label: 'Proyectos', href: '/proyectos' },
+  { label: 'Skills', href: '/stack' },
+  { label: 'Logros', href: '/logros' },
+  { label: 'Contacto', href: '/contacto' },
 ]

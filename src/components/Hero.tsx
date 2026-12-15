@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { EASE as ease, navItems } from '../lib/constants'
 
 // ── Dock nav ───────────────────────────────────────────────
+
+const MotionLink = motion.create(Link)
 
 function DockLink({
   item,
@@ -54,9 +57,9 @@ function DockLink({
         )}
       </AnimatePresence>
 
-      <motion.a
+      <MotionLink
         ref={ref}
-        href={item.href}
+        to={item.href}
         style={{
           scale,
           transformOrigin: 'bottom center',
@@ -73,7 +76,7 @@ function DockLink({
         onMouseLeave={() => setHovered(false)}
       >
         {item.label}
-      </motion.a>
+      </MotionLink>
     </div>
   )
 }
@@ -291,7 +294,7 @@ export default function Hero() {
                 style={{ display: 'flex' }}
               >
                 <a
-                  href="#projects"
+                  href="#mapa"
                   className="cta-btn"
                   style={{
                     display: 'inline-flex',
