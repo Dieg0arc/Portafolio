@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ChevronDown, LayoutGrid } from 'lucide-react'
 import { ISLANDS, ISLAND_BOX as BOX } from '../data/islands'
-import { CloudLayer, MAP_SKY } from './clouds'
+import { CloudLayer, CloudCurtain, MAP_SKY } from './clouds'
 import IslandSpots from './IslandSpots'
 import { EASE } from '../lib/constants'
 
@@ -216,8 +216,14 @@ export default function SkyCorridor() {
     const fly = seg.kind === 'travel' && seg.stop < n && r > 0.08 && r < 0.85 ? seg.stop : null
     setFlying(f => (f === fly ? f : fly))
   })
-  // La isla que va «en curso» para la barrita de progreso
-  const current = stop >= 0 ? Math.min(stop, n - 1) : flying ?? -1
+  // La isla que va «en curso»
+  const current = stop === n ? -1 : stop >= 0 ? stop : flying ?? -1
+  // Le dice al menú de arriba qué isla estás viendo (se pinta en blanco)
+  useEffect(() => {
+    const to = current >= 0 ? ISLANDS[current].to : null
+    window.dispatchEvent(new CustomEvent('island-focus', { detail: to }))
+  }, [current])
+  useEffect(() => () => { window.dispatchEvent(new CustomEvent('island-focus', { detail: null })) }, [])
 
   // Nubes de entrada: las mismas del final del hero, que ahora se abren
   const introShare = (INTRO * 0.8) / total
@@ -229,13 +235,19 @@ export default function SkyCorridor() {
   const exitStart = 1 - (EXIT + OUTRO) / total
   const exitEnd = 1 - OUTRO / total
   const outClear = exitEnd + (OUTRO * 0.45) / total
-  const outY = (cover: number, gone: number) => (v: number) => {
+  // Las nubes suben hasta tapar todo y se quedan; luego se abren por la mitad como un telón
+  const outY = (cover: number) => (v: number) => {
     if (v < exitStart) return '120%'
     if (v < exitEnd) return `${120 + (cover - 120) * easeInOut((v - exitStart) / (exitEnd - exitStart))}%`
-    return `${cover + (gone - cover) * clamp01((v - exitEnd) / (outClear - exitEnd))}%`
+    return `${cover}%`
   }
-  const outFrontY = useTransform(p, outY(-25, -175))
-  const outBackY = useTransform(p, outY(-5, -150))
+  const outFrontY = useTransform(p, outY(-25))
+  const outBackY = useTransform(p, outY(-5))
+  const openAt = (lag: number) => (v: number) => easeInOut(clamp01((v - exitEnd - lag) / (outClear - exitEnd)))
+  const openFront = useTransform(p, openAt(0))
+  const openBack = useTransform(p, openAt((OUTRO * 0.06) / total))
+  // Las islas se acercan un poquito mientras se abre el telón
+  const finalScale = useTransform(p, v => 1.1 - 0.1 * openAt(0)(v))
   const corridorOpacity = useTransform(p, v => (v < exitEnd ? 1 : 0))
   const finalOpacity = useTransform(p, v => (v < exitEnd ? 0 : 1))
 
@@ -286,7 +298,7 @@ export default function SkyCorridor() {
         </motion.div>
 
         {/* vista final: todas las islas "acostaditas" */}
-        <motion.div className="sky-final" style={{ opacity: finalOpacity }} data-on={stop === n}>
+        <motion.div className="sky-final" style={{ opacity: finalOpacity, scale: finalScale }} data-on={stop === n}>
           <div className="sky-final-sign">
             <h2>Este soy yo.</h2>
             <p>Diego Ramírez · 20 años · Ingeniero de Software · Armenia, Colombia</p>
@@ -376,14 +388,6 @@ export default function SkyCorridor() {
           )}
         </AnimatePresence>
 
-        {/* Progreso para el celular: 5 pasos y en cuál vas */}
-        <div className="map-steps" data-hide={stop === n || current < 0} aria-hidden="true">
-          <div className="map-steps-bar">
-            {ISLANDS.map((it, i) => <i key={it.id} data-on={i === current || undefined} data-past={i < current || undefined} />)}
-          </div>
-          {current >= 0 && <p>{current + 1} de {n} · {ISLANDS[current].title}</p>}
-        </div>
-
         <nav className="map-rail" aria-label="Islas" data-hide={stop === n}>
           {ISLANDS.map((it, i) => (
             <button key={it.id} type="button" data-on={stop === i} onClick={() => goTo(i)}>
@@ -397,8 +401,8 @@ export default function SkyCorridor() {
         <motion.div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: MAP_SKY, opacity: inSolid, pointerEvents: 'none' }} />
         <CloudLayer layer="back" y={inBackY} />
         <CloudLayer layer="front" y={inFrontY} />
-        <CloudLayer layer="back" y={outBackY} />
-        <CloudLayer layer="front" y={outFrontY} />
+        <CloudCurtain layer="back" y={outBackY} open={openBack} />
+        <CloudCurtain layer="front" y={outFrontY} open={openFront} />
       </motion.div>
     </section>
   )

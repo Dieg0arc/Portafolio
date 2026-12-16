@@ -1433,18 +1433,7 @@ body {
   font-size: 0.9rem; color: rgba(237,234,219,0.85); white-space: nowrap;
 }
 .map-flying strong { color: #f0c98a; }
-.map-steps { display: none; }
 @media (max-width: 760px) {
-  .map-steps {
-    display: flex; flex-direction: column; align-items: center; gap: 0.4rem; position: absolute; left: 1rem; right: 1rem; top: 4.6rem; z-index: 5;
-    pointer-events: none; transition: opacity .3s;
-  }
-  .map-steps[data-hide="true"] { opacity: 0; }
-  .map-steps-bar { display: flex; gap: 0.3rem; width: min(16rem, 70vw); }
-  .map-steps-bar i { flex: 1; height: 3px; border-radius: 3px; background: rgba(237,234,219,0.25); transition: background .3s; }
-  .map-steps-bar i[data-past] { background: rgba(200,144,58,0.6); }
-  .map-steps-bar i[data-on] { background: #f0c98a; }
-  .map-steps p { font-size: 0.78rem; color: #edeadb; text-shadow: 0 1px 8px rgba(0,0,0,0.8); }
   .map-hint-spots { display: none; }
   .map-card .map-chips { display: none; }
   .map-card .chapter-text { font-size: 0.95rem; }
@@ -1452,3 +1441,35 @@ body {
   .map-intro h2 { font-size: 2.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { .map-cue svg, .map-next svg { animation: none; } }
+
+/* Menú de arriba: enlaces con estado activo (la isla o página que estás viendo) */
+.site-nav-link {
+  color: rgba(237,234,219,0.55); text-decoration: none; font-size: 0.8125rem; padding: 0.3rem 0.75rem;
+  border-radius: 999px; letter-spacing: 0.01em; white-space: nowrap; transition: color .25s, background .25s;
+}
+.site-nav-link:hover { color: #edeadb; background: rgba(237,234,219,0.08); }
+.site-nav-link[data-on] { color: #12100c; background: #edeadb; font-weight: 600; }
+
+/* Portada de cada isla más baja en el celular */
+@media (max-width: 760px) {
+  .ip-hero { height: 56svh; min-height: 360px; }
+  .ip-hero-bg { height: calc(100% + 30svh); }
+  .ip-hero-img { object-position: 60% 40%; }
+  .ip-back { top: 4.4rem; padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+  .ip-hero-text { bottom: 1.25rem; right: 1.25rem; }
+  .ip-hero-text h1 { font-size: 2.75rem; margin-bottom: 0.5rem; }
+  .ip-hero-text .chapter-meta { margin-bottom: 0.4rem; }
+  .ip-hero-text > p:last-child { font-size: 0.92rem; line-height: 1.45; }
+  .ip-section:first-child { padding-top: 2.25rem; }
+}
+
+/* Telón de nubes del final: dos mitades con bordes suaves que se traslapan */
+.cloud-half { position: absolute; inset: 0; will-change: transform; }
+.cloud-half-left {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 50%, transparent 64%);
+          mask-image: linear-gradient(to right, #000 0%, #000 50%, transparent 64%);
+}
+.cloud-half-right {
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 50%, transparent 64%);
+          mask-image: linear-gradient(to left, #000 0%, #000 50%, transparent 64%);
+}
