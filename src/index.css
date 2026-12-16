@@ -1452,12 +1452,12 @@ body {
 
 /* Portada de cada isla más baja en el celular */
 @media (max-width: 760px) {
-  .ip-hero { height: 56svh; min-height: 360px; }
-  .ip-hero-bg { height: calc(100% + 30svh); }
+  .ip-hero { height: 42svh; min-height: 290px; }
+  .ip-hero-bg { height: calc(100% + 22svh); }
   .ip-hero-img { object-position: 60% 40%; }
   .ip-back { top: 4.4rem; padding: 0.4rem 0.8rem; font-size: 0.75rem; }
   .ip-hero-text { bottom: 1.25rem; right: 1.25rem; }
-  .ip-hero-text h1 { font-size: 2.75rem; margin-bottom: 0.5rem; }
+  .ip-hero-text h1 { font-size: 2.3rem; margin-bottom: 0.4rem; }
   .ip-hero-text .chapter-meta { margin-bottom: 0.4rem; }
   .ip-hero-text > p:last-child { font-size: 0.92rem; line-height: 1.45; }
   .ip-section:first-child { padding-top: 2.25rem; }
@@ -1518,4 +1518,10 @@ body {
   .map-intro p:nth-of-type(3) { font-size: 0.95rem; }
   .map-skip { margin-top: 1rem; }
   .map-cue { bottom: 1.25rem; font-size: 0.8rem; }
+}
+
+/* Hero de inicio más bajo en el celular */
+@media (max-width: 640px) {
+  #hero { min-height: 72svh !important; }
+  #hero > div { min-height: calc(72svh - 1rem) !important; }
 }
