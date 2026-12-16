@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, LayoutGrid } from 'lucide-react'
 import { ISLANDS, ISLAND_BOX as BOX } from '../data/islands'
 import { CloudLayer, MAP_SKY } from './clouds'
 import IslandSpots from './IslandSpots'
@@ -206,12 +206,18 @@ export default function SkyCorridor() {
   }, [])
 
   const [stop, setStop] = useState(-1)
+  // Mientras vuela: hacia qué isla va (para decir «Volando a…»)
+  const [flying, setFlying] = useState<number | null>(null)
   useMotionValueEvent(p, 'change', v => {
     render(v)
-    const { seg } = sample(v)
+    const { seg, r } = sample(v)
     const next = seg.kind === 'hold' ? seg.stop : -2
     setStop(s => (s === next ? s : next))
+    const fly = seg.kind === 'travel' && seg.stop < n && r > 0.08 && r < 0.85 ? seg.stop : null
+    setFlying(f => (f === fly ? f : fly))
   })
+  // La isla que va «en curso» para la barrita de progreso
+  const current = stop >= 0 ? Math.min(stop, n - 1) : flying ?? -1
 
   // Nubes de entrada: las mismas del final del hero, que ahora se abren
   const introShare = (INTRO * 0.8) / total
@@ -240,6 +246,7 @@ export default function SkyCorridor() {
     const at = stopsAt[i + 1]
     window.scrollTo({ top: el.offsetTop + at * (el.offsetHeight - window.innerHeight), behavior: 'smooth' })
   }
+  const goToAll = () => goTo(n)
 
   return (
     <section
@@ -318,7 +325,8 @@ export default function SkyCorridor() {
             >
               <p className="eyebrow">Mi mundo</p>
               <h2>Cada isla es una parte de mí.</h2>
-              <p>Baja y adéntrate en el cielo. Si una isla te llama la atención, entra.</p>
+              <p>Son {n} islas. Baja y el cielo te lleva de una en una; en cada parada puedes entrar a conocerla.</p>
+              <button type="button" className="map-skip" onClick={goToAll}><LayoutGrid size={14} /> Ver las {n} islas de una vez</button>
             </motion.div>
           )}
 
@@ -332,7 +340,7 @@ export default function SkyCorridor() {
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.5, ease: EASE }}
             >
-              <p className="chapter-meta"><span>{island.n}</span> {island.place}</p>
+              <p className="chapter-meta"><span>Isla {stop + 1} de {n}</span> · {island.place}</p>
               <h2 className="chapter-title">{island.title}</h2>
               <p className="chapter-text">{island.summary}</p>
               <div className="map-chips">
@@ -342,11 +350,39 @@ export default function SkyCorridor() {
                 <Link to={island.to} className="chapter-cta">
                   Entrar a la isla <ArrowRight size={15} />
                 </Link>
-                {island.spots && <span className="chapter-hint">✦ Toca los objetos</span>}
+                {island.spots && <span className="chapter-hint map-hint-spots">✦ Toca los objetos</span>}
               </div>
+              <p className="map-next">
+                <ChevronDown size={15} />
+                {stop < n - 1 ? <>Sigue bajando: <strong>{ISLANDS[stop + 1].title}</strong></> : <>Sigue bajando para verlas todas juntas</>}
+              </p>
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Volando entre islas (y, al empezar, la flecha de «baja») */}
+        <AnimatePresence>
+            {stop === -1 && (
+              <motion.div key="cue" className="map-cue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.4 }} aria-hidden="true">
+                <span>Baja para empezar el viaje</span>
+                <ChevronDown size={22} />
+              </motion.div>
+            )}
+
+          {flying !== null && (
+            <motion.p key={`fly${flying}`} className="map-flying" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+              Volando a <strong>{ISLANDS[flying].title}</strong>…
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {/* Progreso para el celular: 5 pasos y en cuál vas */}
+        <div className="map-steps" data-hide={stop === n || current < 0} aria-hidden="true">
+          <div className="map-steps-bar">
+            {ISLANDS.map((it, i) => <i key={it.id} data-on={i === current || undefined} data-past={i < current || undefined} />)}
+          </div>
+          {current >= 0 && <p>{current + 1} de {n} · {ISLANDS[current].title}</p>}
+        </div>
 
         <nav className="map-rail" aria-label="Islas" data-hide={stop === n}>
           {ISLANDS.map((it, i) => (
