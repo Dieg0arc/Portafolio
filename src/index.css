@@ -1519,9 +1519,3 @@ body {
   .map-skip { margin-top: 1rem; }
   .map-cue { bottom: 1.25rem; font-size: 0.8rem; }
 }
-
-/* Hero de inicio más bajo en el celular */
-@media (max-width: 640px) {
-  #hero { min-height: 72svh !important; }
-  #hero > div { min-height: calc(72svh - 1rem) !important; }
-}
