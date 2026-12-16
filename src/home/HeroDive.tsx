@@ -20,6 +20,8 @@ export default function HeroDive() {
   const toNight = useTransform(p, v => Math.min(1, Math.max(0, (v - 0.8) / 0.2)))
   const nightBack = useTransform(p, () => '-5%')
   const nightFront = useTransform(p, () => '-25%')
+  // mientras es transparente no se dibuja (en el celular pesaba aunque no se viera)
+  const nightVis = useTransform(toNight, v => (v > 0 ? 'visible' : 'hidden'))
 
   if (reduce) return <Hero />
 
@@ -35,7 +37,7 @@ export default function HeroDive() {
         <CloudLayer layer="back" y={backY} />
         <CloudLayer layer="front" y={frontY} />
 
-        <motion.div style={{ position: 'absolute', inset: 0, opacity: toNight, pointerEvents: 'none' }}>
+        <motion.div style={{ position: 'absolute', inset: 0, opacity: toNight, visibility: nightVis, pointerEvents: 'none' }}>
           <div style={{ position: 'absolute', inset: 0, background: MAP_SKY }} />
           <CloudLayer layer="back" y={nightBack} />
           <CloudLayer layer="front" y={nightFront} />

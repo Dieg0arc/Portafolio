@@ -182,18 +182,6 @@ export default function Hero() {
           }}
         />
 
-        {/* Noise overlay */}
-        <div
-          className="noise-overlay"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            opacity: 0.55,
-            mixBlendMode: 'overlay',
-            pointerEvents: 'none',
-          }}
-        />
-
         {/* Vignette — dark top + dark bottom */}
         <div
           style={{

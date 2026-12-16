@@ -158,6 +158,9 @@ export default function SkyCorridor() {
   const { scrollYProgress: entering } = useScroll({ target: ref, offset: ['start end', 'start start'] })
   // (0.001 y no 0: así el navegador ya lo tiene dibujado y el cambio es instantáneo)
   const shown = useTransform(entering, v => (reduce || v >= 0.999 ? 1 : 0.001))
+  // Antes de eso ni se dibuja: solo se prepara en el último tramo del hero, así
+  // el celular no pinta las islas mientras tú sigues viendo las nubes del hero.
+  const prepared = useTransform(entering, v => (reduce || v >= 0.85 ? 'visible' : 'hidden'))
 
   const sample = useCallback((v: number) => {
     let u = clamp01(v) * total
@@ -293,7 +296,7 @@ export default function SkyCorridor() {
       aria-label="Recorrido por las islas"
       style={{ height: `${total * VH_PER_UNIT + 100}vh`, position: 'relative', zIndex: 2, marginTop: reduce ? 0 : '-100vh' }}
     >
-      <motion.div className="map-sticky" style={{ opacity: shown }}>
+      <motion.div className="map-sticky" style={{ opacity: shown, visibility: prepared }}>
         <img ref={backdropRef} src="/islas/mar-nubes.jpg" alt="" aria-hidden="true" className="sky-backdrop" />
         <div className="map-shade" aria-hidden="true" />
 

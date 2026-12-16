@@ -5,6 +5,20 @@ import { motion, useTransform, type MotionValue } from 'framer-motion'
 // los bordes de arriba y abajo difuminados. Una imagen cuesta muchísimo menos
 // que dibujar nubes con filtros, y se ve mejor.
 
+// La capa de atrás usa su propia imagen, ya volteada y oscurecida: así no hace
+// falta un filtro CSS, que el celular tendría que recalcular en cada cuadro.
+function CloudImg({ back }: { back: boolean }) {
+  return (
+    <img
+      src={back ? '/islas/nubes-capa-atras.webp' : '/islas/nubes-capa.webp'}
+      alt=""
+      draggable={false}
+      decoding="async"
+      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: back ? '70% 50%' : '60% 50%' }}
+    />
+  )
+}
+
 /** Color del cielo detrás de las nubes: el hero termina con este mismo fondo */
 export const MAP_SKY = '#2a1e16'
 
@@ -17,16 +31,7 @@ export function CloudLayer({ layer, y }: { layer: 'back' | 'front'; y: MotionVal
       aria-hidden="true"
       style={{ position: 'absolute', left: '-10%', width: '120%', height: '160%', top: 0, y, visibility, pointerEvents: 'none' }}
     >
-      <img
-        src="/islas/nubes-capa.webp"
-        alt=""
-        draggable={false}
-        style={{
-          width: '100%', height: '100%', objectFit: 'cover', objectPosition: back ? '30% 50%' : '60% 50%',
-          transform: back ? 'scaleX(-1)' : undefined,
-          filter: back ? 'brightness(0.72)' : undefined,
-        }}
-      />
+      <CloudImg back={back} />
     </motion.div>
   )
 }
@@ -44,16 +49,7 @@ export function CloudCurtain({ layer, y, open }: { layer: 'back' | 'front'; y: M
   const rightX = useTransform(open, o => `${o * (back ? 62 : 75)}%`)
   const half = (side: 'left' | 'right', x: MotionValue<string>) => (
     <motion.div className={`cloud-half cloud-half-${side}`} style={{ x }}>
-      <img
-        src="/islas/nubes-capa.webp"
-        alt=""
-        draggable={false}
-        style={{
-          width: '100%', height: '100%', objectFit: 'cover', objectPosition: back ? '30% 50%' : '60% 50%',
-          transform: back ? 'scaleX(-1)' : undefined,
-          filter: back ? 'brightness(0.72)' : undefined,
-        }}
-      />
+      <CloudImg back={back} />
     </motion.div>
   )
   return (
