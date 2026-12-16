@@ -102,14 +102,16 @@ export default function SkyCorridor() {
   // Geometría del pasillo según el tamaño de la pantalla
   const g = useMemo(() => {
     const P = mobile ? vp.h * 0.7 : vp.w * 0.8          // "lente" de la cámara
-    const F = P / 1.05                                   // distancia a la que te detienes junto a una isla
+    const sStop = mobile ? 0.78 : 0.8                    // tamaño de la isla en la parada (lejos: no te metes en ella)
+    const F = P / sStop                                  // distancia a la que te detienes junto a una isla
     const D = F * 3                                      // distancia entre islas
     const BW = mobile ? vp.w * 0.98 : vp.w * 0.64         // ancho de la caja de la isla a escala 1
     return {
-      P, F, D, BW, BH: BW * (BOX.h / BOX.w),
+      P, F, D, BW, BH: BW * (BOX.h / BOX.w), sStop,
       cx: vp.w / 2,
       cy: mobile ? vp.h * 0.33 : vp.h * 0.44,             // horizonte
-      side: mobile ? vp.w * 0.02 : vp.w * 0.23,          // qué tan a la derecha/izquierda pasa cada isla
+      side: mobile ? vp.w * 0.55 : vp.w * 0.6,           // qué tan a la derecha/izquierda queda cada isla (zigzag)
+      look: mobile ? 0 : vp.w * 0.2,                     // dónde queda la isla en pantalla cuando la miras
       drop: mobile ? vp.h * 0.02 : vp.h * 0.07,          // las islas quedan un poco debajo de tus ojos
       far: F * 6,
     }
@@ -118,6 +120,13 @@ export default function SkyCorridor() {
   const islandZ = (i: number) => (i + 1) * g.D
   const focus = (i: number) => islandZ(i) - g.F
   const endZ = islandZ(n - 1) + g.F * 0.6
+  // Hacia dónde mira la cámara en cada parada (en px de pantalla): gira a la
+  // derecha para ver una isla, a la izquierda para la siguiente… zigzag.
+  const yawOf = (i: number) => {
+    if (i < 0 || i >= n) return 0
+    const dir = i % 2 === 0 ? 1 : -1
+    return dir * (g.side * g.sStop - g.look)
+  }
 
   // Línea de tiempo: intro → (volar, detenerse) × islas → salir → vista final
   const { segs, total, stopsAt } = useMemo(() => {
@@ -166,7 +175,14 @@ export default function SkyCorridor() {
 
   // Dibuja cada isla y cada nube con perspectiva (directo al DOM: rápido)
   const render = useCallback((v: number) => {
-    const { cam } = sample(v)
+    const { cam, seg, r } = sample(v)
+    // giro de la cámara: quieta en cada parada, gira suave mientras avanza
+    let yaw = 0
+    if (seg.kind === 'hold') yaw = yawOf(seg.stop)
+    else {
+      const from = seg.stop >= n ? n - 1 : seg.stop - 1
+      yaw = yawOf(from) + (yawOf(seg.stop) - yawOf(from)) * easeInOut(r)
+    }
     ISLANDS.forEach((it, i) => {
       const el = islandRefs.current[i]
       if (!el) return
@@ -174,7 +190,7 @@ export default function SkyCorridor() {
       if (d < g.F * 0.42) { el.style.opacity = '0'; el.style.visibility = 'hidden'; return }
       const s = g.P / d
       const dir = i % 2 === 0 ? 1 : -1
-      const x = g.cx + dir * g.side * s
+      const x = g.cx + dir * g.side * s - yaw
       const y = g.cy + g.drop * s
       const ax = it.cut?.ax ?? BOX.ax
       const ay = it.cut?.ay ?? BOX.ay
@@ -196,13 +212,14 @@ export default function SkyCorridor() {
       el.style.visibility = 'visible'
       el.style.opacity = String(c.a * clamp01((g.far - d) / (g.F * 2)) * clamp01((d - g.F * 0.5) / (g.F * 0.45)))
       setZ(el, 100000 - d)
-      el.style.transform = `translate3d(${g.cx + c.x * vp.w * s - (w * s) / 2}px, ${g.cy + c.y * vp.h * s - (w * 0.32 * s) / 2}px, 0) scale(${s})`
+      el.style.transform = `translate3d(${g.cx + c.x * vp.w * s - yaw - (w * s) / 2}px, ${g.cy + c.y * vp.h * s - (w * 0.32 * s) / 2}px, 0) scale(${s})`
       const wpx = `${w}px`
       if (el.style.width !== wpx) { el.style.width = wpx; el.style.height = `${w * 0.32}px` }
     })
     if (backdropRef.current) {
       // avanzar = el fondo se acerca muy despacio
-      backdropRef.current.style.transform = `scale(${1.04 + 0.22 * clamp01(cam / endZ)})`
+      // al girar, el fondo (lejísimos) se corre un poco al otro lado
+      backdropRef.current.style.transform = `translate3d(${-yaw * 0.35}px, 0, 0) scale(${1.3 + 0.18 * clamp01(cam / endZ)})`
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sample, g, endZ, vp.w, vp.h])
