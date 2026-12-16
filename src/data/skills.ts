@@ -1,16 +1,16 @@
 import {
-  siReact, siTypescript, siJavascript, siAstro, siAngular, siNextdotjs, siVuedotjs, siNuxt, siTailwindcss,
+  siReact, siTypescript, siJavascript, siAstro, siAngular, siVuedotjs, siNuxt, siTailwindcss,
   siBootstrap, siVite, siFramer, siThreedotjs, siGreensock,
-  siOpenjdk, siSpringboot, siPython, siDjango, siFlask, siNodedotjs, siRubyonrails, siGo, siStrapi, siSwift,
-  siPostgresql, siMysql, siMongodb, siSqlite, siDrizzle, siSupabase,
+  siOpenjdk, siPython, siRubyonrails, siGo, siStrapi, siSwift,
+  siPostgresql, siMysql, siMongodb, siSqlite, siDrizzle,
   siClaude, siOllama, siTensorflow, siOpencv,
   siKotlin, siJetpackcompose, siAndroid,
-  siGit, siGithub, siGithubactions, siDocker, siKubernetes, siRailway, siJenkins, siGitlab, siLinux,
+  siGit, siGithub, siGithubactions, siDocker,
 } from 'simple-icons'
 
 // Todo sale de la hoja de vida vigente de Diego (CV v2) y de su portafolio
-// anterior. Nada inventado: si una tecnología no tiene un lugar concreto
-// donde se usó, se muestra como "caja de herramientas", sin adornos.
+// anterior. Nada inventado: solo aparece una tecnología si hay un proyecto o
+// un trabajo concreto donde se usó (ver PLACES y src/data/proyectos.ts).
 
 type Icon = { path: string; hex: string }
 export type Cat = 'frontend' | 'backend' | 'datos' | 'ia' | 'movil' | 'devops'
@@ -33,7 +33,6 @@ export const TECH: Tech[] = [
   { id: 'astro', name: 'Astro', icon: siAstro, cat: 'frontend' },
   { id: 'angular', name: 'Angular', icon: siAngular, cat: 'frontend' },
   { id: 'js', name: 'JavaScript', icon: siJavascript, cat: 'frontend' },
-  { id: 'next', name: 'Next.js', icon: siNextdotjs, cat: 'frontend' },
   { id: 'vue', name: 'Vue', icon: siVuedotjs, cat: 'frontend' },
   { id: 'nuxt', name: 'Nuxt', icon: siNuxt, cat: 'frontend' },
   { id: 'tailwind', name: 'Tailwind CSS', icon: siTailwindcss, cat: 'frontend' },
@@ -44,22 +43,17 @@ export const TECH: Tech[] = [
   { id: 'gsap', name: 'GSAP', icon: siGreensock, cat: 'frontend' },
 
   { id: 'java', name: 'Java', icon: siOpenjdk, cat: 'backend' },
-  { id: 'spring', name: 'Spring Boot', icon: siSpringboot, cat: 'backend' },
   { id: 'python', name: 'Python', icon: siPython, cat: 'backend' },
   { id: 'rails', name: 'Ruby on Rails', icon: siRubyonrails, cat: 'backend' },
   { id: 'strapi', name: 'Strapi', icon: siStrapi, cat: 'backend' },
   { id: 'swift', name: 'Swift', icon: siSwift, cat: 'backend' },
   { id: 'go', name: 'Go', icon: siGo, cat: 'backend' },
-  { id: 'node', name: 'Node.js', icon: siNodedotjs, cat: 'backend' },
-  { id: 'django', name: 'Django', icon: siDjango, cat: 'backend' },
-  { id: 'flask', name: 'Flask', icon: siFlask, cat: 'backend' },
 
   { id: 'postgres', name: 'PostgreSQL', icon: siPostgresql, cat: 'datos' },
   { id: 'mysql', name: 'MySQL', icon: siMysql, cat: 'datos' },
   { id: 'mongo', name: 'MongoDB', icon: siMongodb, cat: 'datos' },
   { id: 'sqlite', name: 'SQLite', icon: siSqlite, cat: 'datos' },
   { id: 'drizzle', name: 'Drizzle ORM', icon: siDrizzle, cat: 'datos' },
-  { id: 'supabase', name: 'Supabase', icon: siSupabase, cat: 'datos' },
 
   { id: 'claude', name: 'Claude Code', icon: siClaude, cat: 'ia' },
   { id: 'ollama', name: 'Ollama', icon: siOllama, cat: 'ia' },
@@ -74,11 +68,6 @@ export const TECH: Tech[] = [
   { id: 'github', name: 'GitHub', icon: siGithub, cat: 'devops' },
   { id: 'docker', name: 'Docker', icon: siDocker, cat: 'devops' },
   { id: 'actions', name: 'GitHub Actions', icon: siGithubactions, cat: 'devops' },
-  { id: 'gitlab', name: 'GitLab CI', icon: siGitlab, cat: 'devops' },
-  { id: 'jenkins', name: 'Jenkins', icon: siJenkins, cat: 'devops' },
-  { id: 'k8s', name: 'Kubernetes', icon: siKubernetes, cat: 'devops' },
-  { id: 'railway', name: 'Railway', icon: siRailway, cat: 'devops' },
-  { id: 'linux', name: 'Linux', icon: siLinux, cat: 'devops' },
 ]
 
 export type Place = {
@@ -157,11 +146,12 @@ export const PLACES: Place[] = [
     id: 'proyectos', name: 'Proyectos en línea', role: 'Sitios y apps reales',
     when: 'Hoy', dates: 'WebTure · Sylva · Tibuchina · Social-Cue',
     what: 'Sitios para negocios de Armenia y organizaciones, una red social y un sistema de gestión para un café.',
-    tech: ['react', 'astro', 'nuxt', 'vue', 'go', 'mongo', 'sqlite', 'drizzle', 'gsap'],
+    tech: ['react', 'astro', 'nuxt', 'vue', 'go', 'mongo', 'sqlite', 'drizzle', 'gsap', 'js'],
     detail: {
       react: 'CR Salón, Gregorio Rey y Tibuchina, en producción.',
       vue: 'El frontend de Social-Cue, con Nuxt.',
       gsap: 'Las animaciones de WebTure.',
+      js: 'Golden Goal, para un cliente real.',
       astro: 'WebTure, Landing Sylva y el sistema de gestión para un café.',
       nuxt: 'Social-Cue, con Nuxt 3.',
       go: 'El backend de Social-Cue.',
@@ -175,12 +165,13 @@ export const PLACES: Place[] = [
     id: 'laboratorio', name: 'Apps y experimentos', role: 'Android, 3D y servicios',
     when: 'Hoy', dates: 'Simulador de préstamo · 3D Scroll · Easy Parking',
     what: 'Apps Android con Jetpack Compose, un producto 3D que gira con el scroll y un microservicio de geolocalización en contenedores.',
-    tech: ['kotlin', 'compose', 'android', 'three', 'gsap', 'python', 'docker', 'actions'],
+    tech: ['kotlin', 'compose', 'android', 'three', 'gsap', 'js', 'python', 'docker', 'actions'],
     detail: {
       kotlin: 'Un simulador de préstamos con amortización francesa y una app de registro de productos.',
       compose: 'Las pantallas del simulador de préstamos y del registro de productos.',
       android: 'Un simulador de préstamos y una app de registro de productos.',
       three: '3D Scroll: un producto en 3D que gira al ritmo del scroll.',
+      js: '3D Scroll, con Three.js y GSAP.',
       gsap: '3D Scroll: textos por capas y revelado circular con ScrollTrigger.',
       python: 'Microservicio de geolocalización para Easy Parking, con API REST.',
       docker: 'Social-Cue, el microservicio de Easy Parking y una SPA en React.',

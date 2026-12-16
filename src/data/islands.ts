@@ -64,18 +64,18 @@ export const ISLANDS: Island[] = [
     map: { x: 2060, y: 1420 },
     spots: [
       { x: 65.3, y: 22.5, label: 'Farol 1', title: 'Frontend', lines: ['React · TypeScript · Astro · Vue · Nuxt', 'Tailwind CSS · Three.js · GSAP · Framer Motion'] },
-      { x: 75.5, y: 27, label: 'Farol 2', title: 'Backend', lines: ['Python · Java · Go · Node.js'] },
+      { x: 75.5, y: 27, label: 'Farol 2', title: 'Backend', lines: ['Python · Java · Go · Ruby on Rails'] },
       { x: 59.2, y: 31.7, label: 'Farol 3', title: 'Móvil', lines: ['Kotlin · Jetpack Compose · Android'] },
-      { x: 79.2, y: 31.7, label: 'Farol 4', title: 'Herramientas', lines: ['Git · GitHub · Docker · Linux', 'MongoDB · PostgreSQL'] },
+      { x: 79.2, y: 31.7, label: 'Farol 4', title: 'Herramientas', lines: ['Git · GitHub · Docker · Actions', 'MongoDB · PostgreSQL'] },
       { x: 65.3, y: 50, label: 'La banca', title: 'Cómo aprendo', lines: ['Construyendo: cada tecnología la aprendí haciendo un proyecto real.'] },
     ],
     cut: {
       img: '/islas/habilidades-mapa.webp', ax: 0.52, ay: 0.5,
       spots: [
           { x: 53.2, y: 28.7, label: 'Farol 1', title: 'Frontend', lines: ['React · TypeScript · Astro · Vue · Nuxt', 'Tailwind CSS · Three.js · GSAP · Framer Motion'] },
-          { x: 61, y: 24.4, label: 'Farol 2', title: 'Backend', lines: ['Python · Java · Go · Node.js'] },
+          { x: 61, y: 24.4, label: 'Farol 2', title: 'Backend', lines: ['Python · Java · Go · Ruby on Rails'] },
           { x: 46.7, y: 27.6, label: 'Farol 3', title: 'Móvil', lines: ['Kotlin · Jetpack Compose · Android'] },
-          { x: 65.2, y: 30.8, label: 'Farol 4', title: 'Herramientas', lines: ['Git · GitHub · Docker · Linux', 'MongoDB · PostgreSQL'] },
+          { x: 65.2, y: 30.8, label: 'Farol 4', title: 'Herramientas', lines: ['Git · GitHub · Docker · Actions', 'MongoDB · PostgreSQL'] },
           { x: 54.4, y: 45.7, label: 'La banca', title: 'Cómo aprendo', lines: ['Construyendo: cada tecnología la aprendí haciendo un proyecto real.'] },
       ],
     },
