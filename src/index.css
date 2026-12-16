@@ -1505,3 +1505,17 @@ body {
   /* Vista final: cuadrícula limpia */
   .sky-final-island .map-tag { top: 90%; font-size: 0.76rem; padding: 0.25rem 0.7rem; }
 }
+
+/* Celular: la entrada igual que las paradas (isla arriba, texto abajo) y sin manchas */
+@media (max-width: 760px) {
+  .sky-puff { display: none; }
+  .map-intro {
+    top: auto; left: 0; right: 0; bottom: 0; max-width: none;
+    padding: 5rem 1.4rem 6.25rem;
+    background: linear-gradient(to bottom, transparent 0%, rgba(8,6,4,0.75) 30%, rgba(8,6,4,0.92) 65%, #080604 100%);
+  }
+  .map-intro h2 { font-size: 2.4rem; margin-bottom: 0.65rem; }
+  .map-intro p:nth-of-type(3) { font-size: 0.95rem; }
+  .map-skip { margin-top: 1rem; }
+  .map-cue { bottom: 1.25rem; font-size: 0.8rem; }
+}
