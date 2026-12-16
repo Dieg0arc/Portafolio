@@ -1482,3 +1482,26 @@ body {
   .sky-final-sign .chapter-cta { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
   .sky-final-island .map-tag { font-size: 0.78rem; padding: 0.25rem 0.7rem; top: 84%; }
 }
+
+/* ===== Celular: diseño más limpio ===== */
+@media (max-width: 640px) {
+  /* Menú: todo el ancho, las 5 islas repartidas parejo, sin cortes (Contacto queda en «Escríbeme») */
+  .site-nav { width: calc(100vw - 1rem); justify-content: space-between; overflow: visible !important; }
+  .site-nav-link { flex: 1; text-align: center; padding: 0.42rem 0.15rem !important; font-size: 0.74rem !important; }
+  .site-nav-link[data-path="/contacto"] { display: none; }
+}
+@media (max-width: 760px) {
+  /* Paradas: el texto sobre un degradado, sin caja */
+  .map-card, .map-card[data-side="right"] {
+    left: 0; right: 0; bottom: 0; width: auto; max-height: none; overflow: visible;
+    border: 0; border-radius: 0; padding: 4.5rem 1.4rem 1.6rem;
+    background: linear-gradient(to bottom, transparent 0%, rgba(8,6,4,0.78) 28%, rgba(8,6,4,0.94) 60%, #080604 100%);
+  }
+  .map-card .chapter-title { font-size: 2.6rem; margin-bottom: 0.5rem; }
+  .map-card .chapter-text { font-size: 0.92rem; line-height: 1.5; color: rgba(237,234,219,0.78); margin-bottom: 1.1rem; }
+  .map-card .chapter-meta { margin-bottom: 0.5rem; }
+  .map-card .map-next { margin-top: 0.85rem; }
+  .map-flying { bottom: 1.5rem; }
+  /* Vista final: cuadrícula limpia */
+  .sky-final-island .map-tag { top: 90%; font-size: 0.76rem; padding: 0.25rem 0.7rem; }
+}

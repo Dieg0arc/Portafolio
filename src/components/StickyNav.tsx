@@ -82,6 +82,7 @@ export default function StickyNav() {
                   key={link.href}
                   to={link.href}
                   className="site-nav-link"
+                  data-path={link.href}
                   data-on={on || undefined}
                   aria-current={on ? 'page' : undefined}
                   ref={on ? activeRef : undefined}

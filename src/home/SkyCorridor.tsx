@@ -58,13 +58,13 @@ const PUFFS = Array.from({ length: 16 }, (_, i) => ({
 }))
 
 // Posición de cada isla en la vista final "acostadita" (en % de la pantalla)
-// En el celular: islas grandes, casi tocándose, en zigzag de la 1 a la 5 (un solo mundo, no puntitos sueltos)
+// En el celular: cuadrícula limpia 2 + 2 + 1, islas del mismo tamaño y sin pisarse
 const DIORAMA_MOBILE = [
-  { x: 33, y: 44, s: 0.7 },
-  { x: 69, y: 55, s: 0.68 },
-  { x: 32, y: 66, s: 0.68 },
-  { x: 68, y: 75.5, s: 0.66 },
-  { x: 36, y: 86, s: 0.66 },
+  { x: 27, y: 45, s: 0.48 },
+  { x: 73, y: 45, s: 0.48 },
+  { x: 27, y: 66, s: 0.48 },
+  { x: 73, y: 66, s: 0.48 },
+  { x: 50, y: 86.5, s: 0.48 },
 ]
 
 const DIORAMA = [
@@ -104,12 +104,12 @@ export default function SkyCorridor() {
     const P = mobile ? vp.h * 0.7 : vp.w * 0.8          // "lente" de la cámara
     const F = P / 1.05                                   // distancia a la que te detienes junto a una isla
     const D = F * 3                                      // distancia entre islas
-    const BW = mobile ? vp.w * 1.25 : vp.w * 0.64         // ancho de la caja de la isla a escala 1
+    const BW = mobile ? vp.w * 0.98 : vp.w * 0.64         // ancho de la caja de la isla a escala 1
     return {
       P, F, D, BW, BH: BW * (BOX.h / BOX.w),
       cx: vp.w / 2,
-      cy: mobile ? vp.h * 0.3 : vp.h * 0.44,             // horizonte
-      side: mobile ? vp.w * 0.06 : vp.w * 0.23,          // qué tan a la derecha/izquierda pasa cada isla
+      cy: mobile ? vp.h * 0.33 : vp.h * 0.44,             // horizonte
+      side: mobile ? vp.w * 0.02 : vp.w * 0.23,          // qué tan a la derecha/izquierda pasa cada isla
       drop: mobile ? vp.h * 0.02 : vp.h * 0.07,          // las islas quedan un poco debajo de tus ojos
       far: F * 6,
     }
