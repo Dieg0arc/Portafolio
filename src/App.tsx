@@ -1,15 +1,20 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import StickyNav from './components/StickyNav'
 import Home from './pages/Home'
-import Proyectos from './pages/Proyectos'
-import Habilidades from './pages/Habilidades'
-import Logros from './pages/Logros'
-import Contact from './components/Contact'
 import IslandPage from './pages/IslandPage'
-import SobreMi from './pages/SobreMi'
-import Jarvis from './pages/Jarvis'
-import IslandNight from './home/IslandNight'
+
+// Cada página se descarga solo cuando la abres: Inicio carga mucho más liviano.
+const Proyectos = lazy(() => import('./pages/Proyectos'))
+const Habilidades = lazy(() => import('./pages/Habilidades'))
+const Logros = lazy(() => import('./pages/Logros'))
+const Contact = lazy(() => import('./components/Contact'))
+const SobreMi = lazy(() => import('./pages/SobreMi'))
+const Jarvis = lazy(() => import('./pages/Jarvis'))
+const IslandNight = lazy(() => import('./home/IslandNight'))
+
+// Mientras llega una página: fondo negro (sin parpadeo blanco)
+const Loading = () => <div style={{ minHeight: '100svh', background: '#000' }} />
 
 // Contacto todavía usa las secciones antiguas.
 function LegacyPage({ children }: { children: React.ReactNode }) {
@@ -32,6 +37,7 @@ export default function App() {
     <div style={{ backgroundColor: '#000', color: '#edeadb', fontFamily: 'Figtree, system-ui, sans-serif' }}>
       <ScrollToTop />
       <StickyNav />
+      <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/jarvis" element={<Jarvis />} />
@@ -42,6 +48,7 @@ export default function App() {
         <Route path="/contacto" element={<LegacyPage><IslandNight /><Contact /></LegacyPage>} />
         <Route path="*" element={<Home />} />
       </Routes>
+      </Suspense>
     </div>
   )
 }
