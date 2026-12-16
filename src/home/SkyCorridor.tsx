@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ISLANDS, ISLAND_BOX as BOX } from '../data/islands'
 import { CloudLayer, MAP_SKY } from './clouds'
@@ -18,13 +18,20 @@ import { EASE } from '../lib/constants'
 const VH_PER_UNIT = 75
 const INTRO = 1.1
 const TRAVEL = 1.15
-const HOLD = 1.3
+const HOLD = 1.0
 const EXIT = 1.2
 const OUTRO = 1.8
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 const rnd = (i: number, n: number) => { const v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v) }
+
+// Cambiar el orden de capas en cada cuadro obliga al navegador a reordenar todo:
+// solo se escribe cuando el orden de verdad cambia (de a 50 unidades basta).
+function setZ(el: HTMLElement, z: number) {
+  const v = String(Math.round(z / 50))
+  if (el.dataset.z !== v) { el.dataset.z = v; el.style.zIndex = v }
+}
 
 type Seg = { kind: 'hold' | 'travel'; units: number; from: number; to: number; stop: number }
 
@@ -37,6 +44,9 @@ function useViewport() {
   }, [])
   return v
 }
+
+// En cada parada la cámara no se congela: sigue avanzando despacito (fracción de F)
+const DRIFT = 0.07
 
 // Nubes que pasan a tu lado mientras avanzas (posición en el pasillo, 0..1 en z)
 const PUFFS = Array.from({ length: 16 }, (_, i) => ({
@@ -104,10 +114,11 @@ export default function SkyCorridor() {
   const { segs, total, stopsAt } = useMemo(() => {
     const list: Seg[] = [{ kind: 'hold', units: INTRO, from: 0, to: 0, stop: -1 }]
     let prev = 0
+    const dr = g.F * DRIFT
     ISLANDS.forEach((_, i) => {
-      list.push({ kind: 'travel', units: TRAVEL, from: prev, to: focus(i), stop: i })
-      list.push({ kind: 'hold', units: HOLD, from: focus(i), to: focus(i), stop: i })
-      prev = focus(i)
+      list.push({ kind: 'travel', units: TRAVEL, from: prev, to: focus(i) - dr, stop: i })
+      list.push({ kind: 'hold', units: HOLD, from: focus(i) - dr, to: focus(i) + dr, stop: i })
+      prev = focus(i) + dr
     })
     list.push({ kind: 'travel', units: EXIT, from: prev, to: endZ, stop: n })
     list.push({ kind: 'hold', units: OUTRO, from: endZ, to: endZ, stop: n })
@@ -119,7 +130,10 @@ export default function SkyCorridor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [g])
 
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  // La rueda del mouse avanza a saltos; el resorte hace que la cámara se deslice entre salto y salto
+  const smooth = useSpring(raw, { stiffness: 120, damping: 26, mass: 0.6, restDelta: 0.00002 })
+  const p = reduce ? raw : smooth
   // El pasillo está debajo del final del hero (margen -100vh) pero invisible hasta
   // el instante en que el hero termina. En ese instante los dos muestran el mismo
   // cielo con las mismas nubes, así que el cambio no se nota.
@@ -132,7 +146,8 @@ export default function SkyCorridor() {
     for (const s of segs) {
       if (u <= s.units) {
         const r = u / s.units
-        return { cam: s.kind === 'hold' ? s.from : s.from + (s.to - s.from) * easeInOut(r), seg: s, r }
+        // viajar: arranca y frena suave · parada: avanza parejo y lento (no se siente trabado)
+        return { cam: s.from + (s.to - s.from) * (s.kind === 'hold' ? r : easeInOut(r)), seg: s, r }
       }
       u -= s.units
     }
@@ -158,7 +173,7 @@ export default function SkyCorridor() {
       const near = clamp01((d - g.F * 0.42) / (g.F * 0.38))
       el.style.visibility = 'visible'
       el.style.opacity = String(fog * near)
-      el.style.zIndex = String(Math.round(100000 - d))
+      setZ(el, 100000 - d)
       el.style.transform = `translate3d(${x - ax * g.BW * s}px, ${y - ay * g.BH * s}px, 0) scale(${s})`
     })
     const span = endZ + g.F
@@ -171,10 +186,10 @@ export default function SkyCorridor() {
       const w = c.w * vp.w
       el.style.visibility = 'visible'
       el.style.opacity = String(c.a * clamp01((g.far - d) / (g.F * 2)) * clamp01((d - g.F * 0.5) / (g.F * 0.45)))
-      el.style.zIndex = String(Math.round(100000 - d))
+      setZ(el, 100000 - d)
       el.style.transform = `translate3d(${g.cx + c.x * vp.w * s - (w * s) / 2}px, ${g.cy + c.y * vp.h * s - (w * 0.32 * s) / 2}px, 0) scale(${s})`
-      el.style.width = `${w}px`
-      el.style.height = `${w * 0.32}px`
+      const wpx = `${w}px`
+      if (el.style.width !== wpx) { el.style.width = wpx; el.style.height = `${w * 0.32}px` }
     })
     if (backdropRef.current) {
       // avanzar = el fondo se acerca muy despacio
@@ -184,6 +199,11 @@ export default function SkyCorridor() {
   }, [sample, g, endZ, vp.w, vp.h])
 
   useLayoutEffect(() => { render(p.get()) }, [render, p])
+
+  // Decodifica todas las islas apenas carga la página, para que ninguna dé un tirón al aparecer
+  useEffect(() => {
+    ISLANDS.forEach(it => { const im = new Image(); im.src = it.cut?.img ?? it.img; im.decode?.().catch(() => {}) })
+  }, [])
 
   const [stop, setStop] = useState(-1)
   useMotionValueEvent(p, 'change', v => {

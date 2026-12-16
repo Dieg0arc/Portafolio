@@ -47,7 +47,7 @@ export const ISLANDS: Island[] = [
       { x: 74, y: 27.5, label: 'La cabaña', title: 'Armenia, Quindío', lines: ['Aquí vivo y desde aquí trabajo con clientes de cualquier lugar.'] },
     ],
     cut: {
-      img: '/islas/sobre-mi-mapa.png', ax: 0.53, ay: 0.52,
+      img: '/islas/sobre-mi-mapa.webp', ax: 0.53, ay: 0.52,
       spots: [
           { x: 44, y: 37.2, label: 'El balón', title: 'Voleibol', lines: ['Mi deporte: me enseñó a jugar en equipo y a pelear cada punto.'] },
           { x: 24.5, y: 40.4, label: 'Las pesas', title: 'Gym', lines: ['Disciplina diaria. Lo mismo que aplico al código: constancia antes que talento.'] },
@@ -70,7 +70,7 @@ export const ISLANDS: Island[] = [
       { x: 65.3, y: 50, label: 'La banca', title: 'Cómo aprendo', lines: ['Construyendo: cada tecnología la aprendí haciendo un proyecto real.'] },
     ],
     cut: {
-      img: '/islas/habilidades-mapa.png', ax: 0.52, ay: 0.5,
+      img: '/islas/habilidades-mapa.webp', ax: 0.52, ay: 0.5,
       spots: [
           { x: 53.2, y: 28.7, label: 'Farol 1', title: 'Frontend', lines: ['React · TypeScript · Astro · Vue · Nuxt', 'Tailwind CSS · Three.js · GSAP · Framer Motion'] },
           { x: 61, y: 24.4, label: 'Farol 2', title: 'Backend', lines: ['Python · Java · Go · Node.js'] },
@@ -92,7 +92,7 @@ export const ISLANDS: Island[] = [
       { x: 60.2, y: 39.8, label: 'Pantalla 3', title: 'Sylva', img: '/projects/sylva.jpg', lines: ['Landing de producto con animaciones al hacer scroll. Astro.'], href: 'https://landing-sylva.vercel.app' },
     ],
     cut: {
-      img: '/islas/proyectos-mapa.png', ax: 0.52, ay: 0.52,
+      img: '/islas/proyectos-mapa.webp', ax: 0.52, ay: 0.52,
       spots: [
           { x: 49.6, y: 25.5, label: 'Pantalla 1', title: 'WebTure', img: '/projects/webture.jpg', lines: ['Sitio para una agencia de desarrollo. Astro + GSAP.'], href: 'https://webture.vercel.app' },
           { x: 55, y: 26.6, label: 'Pantalla 2', title: 'Tibuchina', img: '/projects/tibuchina.jpg', lines: ['Web institucional de una corporación del Quindío. React + TypeScript.'], href: 'https://tibuchina.vercel.app' },
@@ -108,7 +108,7 @@ export const ISLANDS: Island[] = [
     map: { x: 700, y: 650 },
     effect: 'orb',
     cut: {
-      img: '/islas/jarvis-mapa.png', ax: 0.5, ay: 0.52,
+      img: '/islas/jarvis-mapa.webp', ax: 0.5, ay: 0.52,
       fx: { x: 41.9, y: 13 },
       spots: [
         {
@@ -150,7 +150,7 @@ export const ISLANDS: Island[] = [
     map: { x: 1120, y: 1360 },
     effect: 'beam',
     cut: {
-      img: '/islas/logros-mapa.png', ax: 0.54, ay: 0.55,
+      img: '/islas/logros-mapa.webp', ax: 0.54, ay: 0.55,
       fx: { x: 55.1, y: 9.3 },
       spots: [
         { x: 55.1, y: 9.3, label: 'La luz del faro', title: 'Ingeniería de Software', lines: ['Corporación Universitaria Alexander von Humboldt.', 'Carrera terminada · grado en marzo de 2027.'] },

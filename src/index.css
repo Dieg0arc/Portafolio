@@ -479,8 +479,7 @@ body {
 .fx-orb {
   position: absolute; left: 59.2%; top: 20.5%; width: 22%; aspect-ratio: 1;
   transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255,180,90,0.55), rgba(255,140,50,0.18) 55%, transparent);
-  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,190,110,0.42), rgba(255,150,60,0.12) 55%, transparent);
   animation: orb-breathe 3.2s ease-in-out infinite;
 }
 @keyframes orb-breathe {
@@ -490,7 +489,7 @@ body {
 
 .fx-beam {
   position: absolute; left: 65.5%; top: 13.6%; width: 110%; aspect-ratio: 1;
-  pointer-events: none; mix-blend-mode: screen;
+  pointer-events: none;
   /* dos haces opuestos, como un faro de verdad; las orillas se desvanecen solas */
   background: conic-gradient(from 0deg,
     transparent 0deg, rgba(255,238,195,0.55) 9deg, rgba(255,238,195,0.18) 16deg, transparent 24deg,
@@ -713,7 +712,6 @@ body {
 }
 .sky-island img {
   width: 100%; height: 100%; display: block; pointer-events: none;
-  filter: drop-shadow(0 40px 50px rgba(20,10,4,0.5));
   animation: map-bob 8s ease-in-out infinite;
 }
 .sky-island[data-active="true"] { pointer-events: auto; }
@@ -743,11 +741,10 @@ body {
 }
 .sky-final-island img {
   width: 100%; height: 100%; display: block;
-  filter: drop-shadow(0 30px 35px rgba(20,10,4,0.5));
   animation: map-bob 8s ease-in-out infinite;
-  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), filter 0.45s;
+  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
 }
-.sky-final-island:hover img { transform: translateY(-18px) scale(1.06); filter: drop-shadow(0 40px 45px rgba(20,10,4,0.55)) drop-shadow(0 0 40px rgba(255,200,120,0.45)); }
+.sky-final-island:hover img { transform: translateY(-18px) scale(1.06); }
 .sky-final-island .map-tag { font-size: clamp(0.75rem, 1vw, 0.95rem); padding: 0.35rem 0.85rem; border-width: 1px; left: 50%; top: 92%; }
 .sky-final-island:hover .map-tag { background: #c8903a; color: #120d08; }
 .sky-final-island:hover .map-tag small { color: #120d08; }
