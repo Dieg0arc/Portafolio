@@ -58,6 +58,15 @@ const PUFFS = Array.from({ length: 16 }, (_, i) => ({
 }))
 
 // Posición de cada isla en la vista final "acostadita" (en % de la pantalla)
+// En el celular: islas grandes, casi tocándose, en zigzag de la 1 a la 5 (un solo mundo, no puntitos sueltos)
+const DIORAMA_MOBILE = [
+  { x: 33, y: 44, s: 0.7 },
+  { x: 69, y: 55, s: 0.68 },
+  { x: 32, y: 66, s: 0.68 },
+  { x: 68, y: 75.5, s: 0.66 },
+  { x: 36, y: 86, s: 0.66 },
+]
+
 const DIORAMA = [
   { x: 19, y: 74, s: 0.29 },
   { x: 50, y: 77, s: 0.31 },
@@ -307,7 +316,7 @@ export default function SkyCorridor() {
             </div>
           </div>
           {ISLANDS.map((it, i) => {
-            const d = DIORAMA[i]
+            const d = (mobile ? DIORAMA_MOBILE : DIORAMA)[i]
             return (
               <Link
                 key={it.id}

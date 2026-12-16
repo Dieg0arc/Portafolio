@@ -1473,3 +1473,12 @@ body {
   -webkit-mask-image: linear-gradient(to left, #000 0%, #000 50%, transparent 64%);
           mask-image: linear-gradient(to left, #000 0%, #000 50%, transparent 64%);
 }
+
+/* Vista final en el celular: el letrero más compacto para dejar espacio a las islas */
+@media (max-width: 760px) {
+  .sky-final-sign { top: 4.75rem; gap: 0.5rem; }
+  .sky-final-sign h2 { font-size: 3rem; }
+  .sky-final-sign p { font-size: 0.82rem; max-width: 20rem; }
+  .sky-final-sign .chapter-cta { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
+  .sky-final-island .map-tag { font-size: 0.78rem; padding: 0.25rem 0.7rem; top: 84%; }
+}
