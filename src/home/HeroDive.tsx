@@ -27,8 +27,12 @@ export default function HeroDive() {
 
   return (
     <div ref={ref} style={{ height: '240vh', position: 'relative', zIndex: 1 }}>
-      <motion.div style={{ position: 'sticky', top: 0, height: '100svh', overflow: 'hidden' }}>
-        <motion.div style={{ scale, transformOrigin: '50% 58%', height: '100%' }}>
+      {/* Alto "grande" (lvh): cuando el celular esconde la barra de direcciones
+          las nubes siguen tapando hasta abajo, sin una franja negra. El hero
+          sigue midiendo el alto visible (svh), así nada queda debajo de la barra. */}
+      <motion.div className="hero-dive-stage" style={{ position: 'sticky', top: 0, overflow: 'hidden', background: '#000' }}>
+        {/* capa propia en la tarjeta gráfica: el zoom no vuelve a pintar el video en cada cuadro */}
+        <motion.div style={{ scale, transformOrigin: '50% 58%', height: '100svh', willChange: 'transform' }}>
           <Hero />
         </motion.div>
 

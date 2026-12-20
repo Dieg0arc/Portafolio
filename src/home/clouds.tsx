@@ -7,10 +7,16 @@ import { motion, useTransform, type MotionValue } from 'framer-motion'
 
 // La capa de atrás usa su propia imagen, ya volteada y oscurecida: así no hace
 // falta un filtro CSS, que el celular tendría que recalcular en cada cuadro.
+const CLOUD_IMGS = ['/islas/nubes-capa.webp', '/islas/nubes-capa-atras.webp']
+
+// Se decodifican apenas carga este archivo (antes de que aparezcan): si no, el
+// celular las decodifica en el mismo cuadro en que empiezan a subir y da un tirón.
+CLOUD_IMGS.forEach(src => { const im = new Image(); im.src = src; im.decode?.().catch(() => {}) })
+
 function CloudImg({ back }: { back: boolean }) {
   return (
     <img
-      src={back ? '/islas/nubes-capa-atras.webp' : '/islas/nubes-capa.webp'}
+      src={back ? CLOUD_IMGS[1] : CLOUD_IMGS[0]}
       alt=""
       draggable={false}
       decoding="async"
@@ -29,7 +35,7 @@ export function CloudLayer({ layer, y }: { layer: 'back' | 'front'; y: MotionVal
   return (
     <motion.div
       aria-hidden="true"
-      style={{ position: 'absolute', left: '-10%', width: '120%', height: '160%', top: 0, y, visibility, pointerEvents: 'none' }}
+      style={{ position: 'absolute', left: '-10%', width: '120%', height: '160%', top: 0, y, visibility, pointerEvents: 'none', willChange: 'transform' }}
     >
       <CloudImg back={back} />
     </motion.div>

@@ -1519,3 +1519,7 @@ body {
   .map-skip { margin-top: 1rem; }
   .map-cue { bottom: 1.25rem; font-size: 0.8rem; }
 }
+
+/* Escenario del hero en el celular: alto "grande" para que, al esconderse la
+   barra de direcciones, las nubes sigan cubriendo hasta abajo (sin franja negra). */
+.hero-dive-stage { height: 100vh; height: 100lvh; }

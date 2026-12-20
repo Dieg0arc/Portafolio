@@ -35,10 +35,18 @@ function setZ(el: HTMLElement, z: number) {
 
 type Seg = { kind: 'hold' | 'travel'; units: number; from: number; to: number; stop: number }
 
+// En el celular la barra de direcciones se esconde al empezar a bajar (y vuelve
+// al subir): eso dispara "resize" solo con el alto un poco distinto. Recalcular
+// todo el pasillo en ese instante costaba ~130 ms (un tirón justo al arrancar).
+// Solo se recalcula si cambia el ancho o el alto cambia de verdad (girar el celular).
 function useViewport() {
   const [v, setV] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
   useEffect(() => {
-    const on = () => setV({ w: window.innerWidth, h: window.innerHeight })
+    const on = () => setV(prev => {
+      const w = window.innerWidth, h = window.innerHeight
+      if (w === prev.w && Math.abs(h - prev.h) < prev.h * 0.25) return prev
+      return { w, h }
+    })
     window.addEventListener('resize', on)
     return () => window.removeEventListener('resize', on)
   }, [])
@@ -229,9 +237,16 @@ export default function SkyCorridor() {
 
   useLayoutEffect(() => { render(p.get()) }, [render, p])
 
-  // Decodifica todas las islas apenas carga la página, para que ninguna dé un tirón al aparecer
+  // Decodifica todas las islas para que ninguna dé un tirón al aparecer, pero
+  // después de que cargó la página: así no le quitan red ni CPU al video y a
+  // las nubes del hero justo cuando el celular está arrancando.
   useEffect(() => {
-    ISLANDS.forEach(it => { const im = new Image(); im.src = it.cut?.img ?? it.img; im.decode?.().catch(() => {}) })
+    let idle = 0
+    const decode = () => ISLANDS.forEach(it => { const im = new Image(); im.src = it.cut?.img ?? it.img; im.decode?.().catch(() => {}) })
+    const later = () => { idle = window.setTimeout(decode, 400) }
+    if (document.readyState === 'complete') later()
+    else window.addEventListener('load', later, { once: true })
+    return () => { window.removeEventListener('load', later); clearTimeout(idle) }
   }, [])
 
   const [stop, setStop] = useState(-1)
@@ -317,7 +332,7 @@ export default function SkyCorridor() {
                 data-active={stop === i}
                 style={{ width: g.BW, height: g.BH }}
               >
-                <img src={it.cut?.img ?? it.img} alt="" draggable={false} />
+                <img src={it.cut?.img ?? it.img} alt="" draggable={false} fetchPriority="low" decoding="async" />
                 {it.effect === 'orb' && <span className="fx-orb" style={fxStyle} aria-hidden="true" />}
                 {it.effect === 'beam' && stop === i && <span className="fx-beam" style={fxStyle} aria-hidden="true" />}
                 {stop === i && spots && <IslandSpots spots={spots} />}
@@ -344,7 +359,7 @@ export default function SkyCorridor() {
                 className="sky-final-island"
                 style={{ left: `${d.x}%`, top: `${d.y}%`, width: `${d.s * 100}vw`, zIndex: Math.round(d.y), animationDelay: `${i * -1.3}s` }}
               >
-                <img src={it.cut?.img ?? it.img} alt="" draggable={false} />
+                <img src={it.cut?.img ?? it.img} alt="" draggable={false} fetchPriority="low" decoding="async" />
                 <span className="map-tag" data-show="true"><small>{it.n}</small> {it.title}</span>
               </Link>
             )
