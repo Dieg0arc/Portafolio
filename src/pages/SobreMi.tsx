@@ -58,7 +58,7 @@ export default function SobreMi() {
       <IpSection eyebrow="Fuera del aula" title="Lo que me mueve.">
         <Moves />
         <div className="ip-ctas">
-          <Link to="/jarvis" className="pill-link">Conoce a Jarvis</Link>
+          <Link to="/jupiter" className="pill-link">Conoce a Júpiter</Link>
           <a href="mailto:diegoarc.dev@gmail.com" className="chapter-cta">Escríbeme <ArrowUpRight size={15} /></a>
         </div>
       </IpSection>
@@ -289,7 +289,7 @@ const MOVES = [
   { icon: Volleyball, title: 'Voleibol', text: 'Mi deporte: jugar en equipo y pelear cada punto.' },
   { icon: Waves, title: 'Natación', text: 'La hago desde que tengo memoria. En el agua me relajo.' },
   { icon: Dumbbell, title: 'Gym', text: 'Disciplina de todos los días.' },
-  { icon: BrainCircuit, title: 'Inteligencia artificial', text: 'Construyo a Jarvis, mi propio asistente, y en el semillero HORUS hicimos un videojuego para aprender lengua de señas con visión por computadora.' },
+  { icon: BrainCircuit, title: 'Inteligencia artificial', text: 'Construyo a Júpiter, mi propio asistente, y en el semillero HORUS hicimos un videojuego para aprender lengua de señas con visión por computadora.' },
 ]
 
 function Moves() {

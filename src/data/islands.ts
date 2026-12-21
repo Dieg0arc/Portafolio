@@ -1,7 +1,7 @@
 import type { IslandSpot } from '../home/IslandSpots'
 
 // El archipiélago: cada isla es una parte de la vida de Diego, en el orden
-// en que se recorren: Sobre mí → Habilidades → Proyectos → Jarvis → Logros.
+// en que se recorren: Sobre mí → Habilidades → Proyectos → Júpiter → Logros.
 // En Inicio forman un mapa que la cámara recorre con el scroll; al "entrar"
 // a una isla se abre su página con toda la información.
 //
@@ -101,44 +101,44 @@ export const ISLANDS: Island[] = [
     },
   },
   {
-    id: 'jarvis', n: '04', title: 'Jarvis', place: 'El observatorio',
-    summary: 'Mi asistente personal con IA: escucha, habla con voz propia y recuerda. El proyecto más grande que he construido.',
+    id: 'jupiter', n: '04', title: 'Júpiter', place: 'El observatorio',
+    summary: 'Mi asistente personal con IA: reconoce mi voz, habla con voz propia, recuerda y maneja el Mac. El proyecto más grande que he construido.',
     highlights: ['IA', 'Voz propia', 'Memoria'],
-    to: '/jarvis', img: '/islas/jarvis.jpg',
+    to: '/jupiter', img: '/islas/jupiter.jpg',
     map: { x: 700, y: 650 },
     effect: 'orb',
     cut: {
-      img: '/islas/jarvis-mapa.webp', ax: 0.5, ay: 0.52,
+      img: '/islas/jupiter-mapa.webp', ax: 0.5, ay: 0.52,
       fx: { x: 41.9, y: 13 },
       spots: [
         {
-          x: 41.9, y: 13, label: 'La esfera', title: 'Jarvis · en línea', typing: true,
+          x: 41.9, y: 13, label: 'La esfera', title: 'Júpiter · en línea', typing: true,
           lines: [
-            '> Hola, soy Jarvis.',
+            '> Hola, soy Júpiter.',
             '> Diego me construyó para que lo conozca de verdad.',
             '> Escucho, respondo con voz propia y guardo memoria de lo que hablamos.',
-            '> Vivo en su Mac y voy camino al iPhone.',
+            '> Vivo en su Mac, sigo en la nube y voy camino al iPhone.',
           ],
         },
         {
           x: 57, y: 27, label: 'El observatorio', title: 'Cómo está hecho',
-          lines: ['Un núcleo con módulos separados: voz, memoria y cerebro.', 'El modelo de lenguaje se puede cambiar sin romper el resto.'],
+          lines: ['Un núcleo con módulos separados: voz, memoria y cerebro.', 'Lo delicado lo decide el código; la charla, el modelo.'],
         },
       ],
     },
     spots: [
       {
-        x: 59.2, y: 20.5, label: 'La esfera', title: 'Jarvis · en línea', typing: true,
+        x: 59.2, y: 20.5, label: 'La esfera', title: 'Júpiter · en línea', typing: true,
         lines: [
-          '> Hola, soy Jarvis.',
+          '> Hola, soy Júpiter.',
           '> Diego me construyó para que lo conozca de verdad.',
           '> Escucho, respondo con voz propia y guardo memoria de lo que hablamos.',
-          '> Vivo en su Mac y voy camino al iPhone.',
+          '> Vivo en su Mac, sigo en la nube y voy camino al iPhone.',
         ],
       },
       {
         x: 72.5, y: 38, label: 'El observatorio', title: 'Cómo está hecho',
-        lines: ['Un núcleo con módulos separados: voz, memoria y cerebro.', 'El modelo de lenguaje se puede cambiar sin romper el resto.'],
+        lines: ['Un núcleo con módulos separados: voz, memoria y cerebro.', 'Lo delicado lo decide el código; la charla, el modelo.'],
       },
     ],
   },

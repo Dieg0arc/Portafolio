@@ -68,9 +68,9 @@ export const PROJECTS: Project[] = [
 
   // ── El resto ──
   {
-    id: 'jarvis', name: 'Jarvis', kind: 'ia', tag: 'Asistente personal con IA', year: '2026',
-    what: 'App nativa para Mac con voz, memoria y agenda, modelo local y 256 pruebas. Le delega programación a Claude Code.',
-    tech: ['swift', 'ollama', 'claude'], to: '/jarvis',
+    id: 'jupiter', name: 'Júpiter', kind: 'ia', tag: 'Asistente personal con IA', year: '2026',
+    what: 'App nativa para Mac con voz clonada, memoria, agenda y modo piloto, con más de 700 pruebas. Le delega programación a Claude Code.',
+    tech: ['swift', 'ollama', 'claude'], to: '/jupiter',
   },
   {
     id: 'horus', name: 'HORUS', kind: 'ia', tag: 'Semillero de investigación', year: '2025',

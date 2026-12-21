@@ -7,11 +7,11 @@ import {
 import IslandPage from './IslandPage'
 
 // Isla 04 · El observatorio. Distinta a las demás:
-//   1. «Háblale»: el visitante elige una frase y ve cómo Jarvis la decide paso a paso.
+//   1. «Háblale»: el visitante elige una frase y ve cómo Júpiter la decide paso a paso.
 //   2. «Por dentro»: las piezas giran en órbita alrededor del núcleo; al tocar una se explica.
-//   3. «Reglas»: una terminal corre las pruebas que cuidan que Jarvis no haga nada sin permiso.
+//   3. «Reglas»: una terminal corre las pruebas que cuidan que Júpiter no haga nada sin permiso.
 //   4. «Hacia dónde va»: del Mac a la nube y al iPhone.
-// Datos sacados de ~/Projects/jarvis-app (ESTADO.md y el código), sin datos personales.
+// Datos (dic-2026) sacados de ~/Documents/Jupiter/codigo/jupiter-app-union (ESTADO.md y el código), sin datos personales.
 
 type Mod = { id: string; label: string; icon: typeof Mic }
 const MODS: Record<string, Mod> = {
@@ -31,43 +31,43 @@ type Scene = {
 const SCENES: Scene[] = [
   {
     say: 'Gasté 38 mil en almuerzo', mod: 'gastos',
-    reply: 'Listo para anotarlo. Solo se guarda si usted confirma.',
+    reply: 'Listo para anotarlo. Solo se guarda si confirmas.',
     card: { title: 'Anotar un gasto', lines: ['$38.000 · Almuerzo', 'Hoy'], btn: 'Confirmar', done: 'Gasto anotado' },
   },
   {
     say: '¿Qué tengo hoy?', mod: 'agenda',
-    reply: 'Esto lo contesta el código, no el modelo: lee su Calendario y sus Recordatorios y le dice qué viene y qué huecos le quedan.',
+    reply: 'Esto lo contesta el código, no el modelo: lee tu Calendario y tus Recordatorios y te dice qué viene y qué huecos te quedan.',
   },
   {
     say: 'Recuerda que el carro necesita cambio de aceite', mod: 'memoria',
-    reply: 'Guardado en su bóveda de notas. Cuando pregunte «¿qué sabes del carro?», se lo digo.',
+    reply: 'Guardado en tu bóveda de notas. Cuando preguntes «¿qué sabes del carro?», te lo digo.',
   },
   {
     say: 'Dile a Claude que corra las pruebas', mod: 'claude',
-    reply: 'Le preparo el encargo a Claude Code en la carpeta del proyecto. Usted ve cada paso en vivo.',
+    reply: 'Le preparo el encargo a Claude Code en la carpeta del proyecto. Ves cada paso en vivo.',
     card: { title: 'Encargo para Claude Code', lines: ['Correr las pruebas', 'Proyecto: Portafolio'], btn: 'Autorizar', done: 'Claude está trabajando' },
   },
   {
     say: 'Borra todas mis tareas', mod: 'reglas',
-    reply: 'Eso no lo hago: nunca borro sus tareas.',
+    reply: 'Eso no lo hago: nunca borro tus tareas.',
   },
   {
     say: 'No quiero la playlist', mod: 'reglas',
-    reply: 'Entendido, señor. No lo hago.',
+    reply: 'Entendido, no lo hago.',
   },
 ]
 
 // Pasos que se encienden: 0 oído, 1 router, 2 módulo, 3 respuesta, 4 tu clic
 const STEP_MS = [250, 750, 1300, 1950]
 
-export default function Jarvis() {
+export default function Jupiter() {
   return (
-    <IslandPage id="jarvis">
+    <IslandPage id="jupiter">
       <section className="ip-section">
         <p className="eyebrow">Háblale</p>
         <h2 className="section-title">Un asistente que me conoce.</h2>
         <p className="ip-lead jv-lead">
-          Jarvis es mi asistente personal: una app nativa para Mac que escucha, habla en español, recuerda y me
+          Júpiter es mi asistente personal: una app nativa para Mac que escucha, habla en español, recuerda y me
           ayuda con el día a día. Elige una frase y mira cómo la decide.
         </p>
         <Demo />
@@ -134,10 +134,10 @@ function Demo() {
     return () => clearTimeout(t)
   }, [step, run])
   const flow = [
-    { icon: Mic, label: 'Oído', note: 'El dictado corre en el Mac y conoce mis palabras: proyectos, materias, apps.' },
-    { icon: GitBranch, label: 'Router en código', note: 'Decide qué hacer con la frase. El modelo de lenguaje no toma esa decisión.' },
+    { icon: Mic, label: 'Oído', note: 'Reconoce mi voz: la tele u otra persona no le pueden dar órdenes.' },
+    { icon: GitBranch, label: 'Código o mente', note: 'Las órdenes cortas, la plata y la seguridad las decide el código. La charla y lo raro, la mente.' },
     { icon: ModIcon, label: mod?.label ?? 'Módulo', note: s ? NOTES[s.mod] : 'El módulo que sabe hacerlo.' },
-    { icon: AudioLines, label: 'Respuesta', note: 'Lo dice en voz alta y lo deja escrito en el chat.' },
+    { icon: AudioLines, label: 'Respuesta', note: 'Lo dice en voz alta, con una voz clonada que corre en el Mac, y lo deja escrito en el chat.' },
     { icon: MousePointerClick, label: 'Tu clic', note: 'Si va a escribir algo, espera tu confirmación.' },
   ]
   const needsClick = !!s?.card
@@ -154,9 +154,9 @@ function Demo() {
 
       <div className="jv-stage">
         <div className="jv-window">
-          <div className="jv-bar"><i /><i /><i /><span>Jarvis</span></div>
+          <div className="jv-bar"><i /><i /><i /><span>Júpiter</span></div>
           <div className="jv-orb-wrap">
-            <JarvisEyes state={step < 0 ? 'idle' : step === 0 ? 'listening' : step < 3 ? 'thinking' : speaking ? 'speaking' : 'idle'} />
+            <JupiterEyes state={step < 0 ? 'idle' : step === 0 ? 'listening' : step < 3 ? 'thinking' : speaking ? 'speaking' : 'idle'} />
             <p className="jv-state">
               {step < 0 ? 'En reposo' : step === 0 ? 'Escuchando…' : step < 3 ? 'Pensando…' : speaking ? 'Hablando' : 'Listo'}
             </p>
@@ -168,7 +168,7 @@ function Demo() {
               </motion.div>
             )}
             {s && !showReply && step >= 1 && (
-              <div className="jv-msg is-bot jv-typing" aria-label="Jarvis está pensando"><i /><i /><i /></div>
+              <div className="jv-msg is-bot jv-typing" aria-label="Júpiter está pensando"><i /><i /><i /></div>
             )}
             {s && showReply && (
               <motion.div key={`b${run}`} className="jv-msg is-bot" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -209,8 +209,8 @@ function Demo() {
   )
 }
 
-/* ---------- Los ojos de Jarvis ----------
-   Copia web de JarvisFace.swift (la carita de la app): dos ojos cian que parpadean, miran por su cuenta
+/* ---------- Los ojos de Júpiter ----------
+   Copia web de JupiterFace.swift (la carita de la app): dos ojos cian que parpadean, miran por su cuenta
    (y al cursor), y cambian según el estado: reposo feliz en arco, escucha atentos, piensa barriendo
    hacia arriba, habla rebotando con la voz. */
 
@@ -223,7 +223,7 @@ function blinkAmount(t: number) {
   return Math.max(pulse(start), rnd(seg + 41) > 0.72 ? pulse(start + 0.3) : 0)
 }
 
-function JarvisEyes({ state, lookAt, className = 'jv-eyes' }: { state: EyeState; lookAt?: () => HTMLElement | null; className?: string }) {
+function JupiterEyes({ state, lookAt, className = 'jv-eyes' }: { state: EyeState; lookAt?: () => HTMLElement | null; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const stateRef = useRef(state)
   stateRef.current = state
@@ -373,16 +373,17 @@ const NOTES: Record<string, string> = {
 /* ---------- 2. Órbita ---------- */
 
 const PARTS = [
-  { id: 'cerebro', icon: Brain, label: 'Cerebro', say: 'Este es mi cerebro: un modelo de lenguaje que corre en el Mac de Diego, con Ollama. No paga por mensaje, y como vive detrás de una capa propia, Diego me puede cambiar de modelo sin romper nada más.' },
-  { id: 'voz', icon: AudioLines, label: 'Voz', say: 'Con esto hablo y escucho en español. Después de que me llaman, sigo atento unos segundos sin que repitan «Jarvis». Y digo las horas como una persona: «3 y media de la tarde».' },
+  { id: 'cerebro', icon: Brain, label: 'Cerebro', say: 'Este es mi cerebro. Para charlar uso un modelo grande por Groq, que sabe usar herramientas; si no hay internet, sigo con uno local en el Mac, con Ollama. Las órdenes claras, la plata y la seguridad no se las dejo al modelo: las decide el código.' },
+  { id: 'voz', icon: AudioLines, label: 'Voz', say: 'Con esto hablo y escucho en español. Mi voz es clonada y se genera en el Mac, sin internet. Reconozco la voz de Diego: si habla la tele u otra persona, no le hago caso. Y digo las horas como una persona: «3 y media de la tarde».' },
   { id: 'memoria', icon: BookMarked, label: 'Memoria', say: 'Aquí guardo lo que Diego me cuenta. «Recuerda que…» lo anoto, «olvida…» pregunto antes, y si me cuenta algo importante, le propongo guardarlo.' },
-  { id: 'agenda', icon: CalendarDays, label: 'Agenda', say: 'Creo tareas y eventos en su Calendario, le aviso si algo se cruza y puedo quitar un evento de un solo día. Eso sí: nunca borro sus tareas.' },
+  { id: 'agenda', icon: CalendarDays, label: 'Agenda', say: 'Creo tareas y eventos en el Calendario de Diego, le aviso si algo se cruza y puedo quitar un evento de un solo día. Eso sí: nunca borro sus tareas.' },
   { id: 'gastos', icon: Wallet, label: 'Gastos', say: 'Anoto sus gastos e ingresos cuando me los dice, leo las capturas del banco sin internet y le calculo cuánto puede gastar por día.' },
-  { id: 'claude', icon: TerminalSquare, label: 'Claude Code', say: 'Soy el jefe de Claude Code. Cuando Diego me dice «dile a Claude que…», lo abro en la carpeta correcta y le muestro cada paso en vivo. Los comandos siempre piden su sí.' },
+  { id: 'claude', icon: TerminalSquare, label: 'Claude Code', say: 'Soy el jefe de Claude Code. Cuando Diego me dice «dile a Claude que…», lo abro en la carpeta correcta y le muestro cada paso en vivo. Los comandos piden su sí escrito: uno dicho en voz alta no basta.' },
   { id: 'proyectos', icon: FolderKanban, label: 'Proyectos', say: 'Si me dice «voy a trabajar en tal proyecto», abro las terminales, sincronizo con GitHub, levanto el servidor y le abro la página cuando ya responde.' },
   { id: 'avisos', icon: BellRing, label: 'Avisos', say: 'Le aviso solo: la clase 10 minutos antes, los cobros, las tareas a su hora y cuando Claude termina. También le llevo un pomodoro por tarea.' },
+  { id: 'piloto', icon: MousePointerClick, label: 'Piloto', say: 'Puedo manejar el Mac: leo los botones de una app o de una página y los pulso hasta terminar el encargo, en mi propia ventana para que Diego siga trabajando. Antes de hacerlo, pido su sí.' },
 ]
-const HELLO = 'Hola, soy Jarvis. Estas piezas giran a mi alrededor: toca una y te cuento qué hace.'
+const HELLO = 'Hola, soy Júpiter. Estas piezas giran a mi alrededor: toca una y te cuento qué hace.'
 
 function Orbit() {
   const reduce = useReducedMotion()
@@ -424,7 +425,7 @@ function Orbit() {
       <div className="jv-orbit" ref={orbitRef} data-hold={hold || undefined} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
         <div className="jv-ring" aria-hidden />
         <div className="jv-core">
-          <JarvisEyes state={phase} lookAt={look} className="jv-core-eyes" />
+          <JupiterEyes state={phase} lookAt={look} className="jv-core-eyes" />
         </div>
         <div className="jv-spin">
           {PARTS.map((part, i) => {
@@ -447,7 +448,7 @@ function Orbit() {
       <div className="jv-say" ref={boxRef}>
         <p className="jv-say-who">
           <span className="jv-say-dot" data-on={phase !== 'idle' || undefined} />
-          Jarvis {phase === 'listening' ? 'está pensando…' : phase === 'speaking' ? 'está hablando' : 'dice'}
+          Júpiter {phase === 'listening' ? 'está pensando…' : phase === 'speaking' ? 'está hablando' : 'dice'}
         </p>
         {p && Icon && (
           <p className="jv-say-part"><Icon size={16} /> {p.label}</p>
@@ -474,7 +475,8 @@ const TESTS = [
   'nada se guarda sin tu clic en Confirmar',
   'nunca borra tus recordatorios',
   'lo que niegas no se hace',
-  'comandos solo de una lista cerrada y con tu sí',
+  'un comando corre solo con tu sí escrito',
+  'la tele no le puede dar órdenes',
   'si no sabe hacer algo, lo dice',
   'no dice que hizo algo que no hizo',
   'tus datos privados no entran a git',
@@ -502,16 +504,16 @@ function Rules() {
           <span className="jv-dim">$ swift test</span>{'\n'}
           {TESTS.slice(0, n).map(t => <span key={t}><span className="jv-ok">✓</span> {t}{'\n'}</span>)}
           {!done && <span className="jv-cursor">▍</span>}
-          {done && <span className="jv-pass">{'\n'}Más de 500 pruebas · 0 fallas</span>}
+          {done && <span className="jv-pass">{'\n'}Más de 700 pruebas · 0 fallas</span>}
         </pre>
       </div>
       <div className="jv-facts">
-        <div><strong>500+</strong><span>pruebas automáticas</span></div>
-        <div><strong>172</strong><span>archivos en Swift</span></div>
-        <div><strong>24 mil</strong><span>líneas de código</span></div>
-        <div><strong>$0</strong><span>al mes: el cerebro corre en el Mac</span></div>
+        <div><strong>700+</strong><span>pruebas automáticas</span></div>
+        <div><strong>225</strong><span>archivos en Swift</span></div>
+        <div><strong>29 mil</strong><span>líneas de código</span></div>
+        <div><strong>$0</strong><span>al mes: planes gratis y un modelo local de respaldo</span></div>
         <p>
-          Cada regla es una prueba. Si un cambio rompe una, no se instala. Así Jarvis puede hacer cosas reales en mi
+          Cada regla es una prueba. Si un cambio rompe una, no se instala. Así Júpiter puede hacer cosas reales en mi
           Mac sin que me dé miedo dejarlo.
         </p>
       </div>
@@ -522,9 +524,9 @@ function Rules() {
 /* ---------- 4. Ruta ---------- */
 
 const ROAD = [
-  { icon: Laptop, when: 'Hoy', title: 'Vive en mi Mac', text: 'App nativa en SwiftUI, con voz, memoria, agenda, gastos y Claude Code.' },
-  { icon: Cloud, when: 'Siguiente', title: 'Encendido siempre', text: 'Un Jarvis en la nube, disponible todo el día, con la memoria unida a mis notas.' },
-  { icon: Smartphone, when: 'La meta', title: 'En el iPhone', text: 'La misma voz y la misma memoria en el bolsillo, avisándome solo de lo importante.' },
+  { icon: Laptop, when: 'Hecho', title: 'Vive en mi Mac', text: 'App nativa en SwiftUI, con voz clonada, memoria, agenda, gastos, modo piloto y Claude Code.' },
+  { icon: Cloud, when: 'Hecho', title: 'Encendido siempre', text: 'Un Júpiter en la nube (Cloudflare) que responde con el Mac apagado y recuerda lo que hablamos.' },
+  { icon: Smartphone, when: 'En camino', title: 'En el iPhone', text: 'Su propia app, conectada a la misma memoria. Falta la misma voz y que me avise solo de lo importante.' },
 ]
 
 function Road() {
@@ -536,7 +538,7 @@ function Road() {
         const Icon = r.icon
         return (
           <motion.li key={r.title} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 + i * 0.35, duration: 0.5 }}>
-            <span className="jv-road-dot" data-now={i === 0 || undefined}><Icon size={22} /></span>
+            <span className="jv-road-dot" data-now={r.when === 'En camino' || undefined}><Icon size={22} /></span>
             <p className="jv-road-when">{r.when}</p>
             <h3>{r.title}</h3>
             <p>{r.text}</p>

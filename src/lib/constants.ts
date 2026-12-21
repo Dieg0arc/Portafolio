@@ -5,7 +5,7 @@ export const navItems = [
   { label: 'Sobre mí', href: '/sobre-mi' },
   { label: 'Skills', href: '/stack' },
   { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Jarvis', href: '/jarvis' },
+  { label: 'Júpiter', href: '/jupiter' },
   { label: 'Logros', href: '/logros' },
   { label: 'Contacto', href: '/contacto' },
 ]

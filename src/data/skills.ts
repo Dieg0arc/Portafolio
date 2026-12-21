@@ -131,16 +131,16 @@ export const PLACES: Place[] = [
     to: '/sobre-mi',
   },
   {
-    id: 'jarvis', name: 'Jarvis', role: 'Proyecto propio · Asistente con IA',
+    id: 'jupiter', name: 'Júpiter', role: 'Proyecto propio · Asistente con IA',
     when: '2026', dates: '2026',
-    what: 'App nativa para Mac con voz, memoria y agenda. Usa un modelo local y le delega programación a Claude Code.',
+    what: 'App nativa para Mac con voz, memoria y agenda. Tiene un modelo local de respaldo y le delega programación a Claude Code.',
     tech: ['swift', 'ollama', 'claude'],
     detail: {
-      swift: 'App nativa para Mac con 256 pruebas automatizadas.',
-      ollama: 'El modelo de lenguaje corre local, en el mismo Mac.',
-      claude: 'Jarvis le delega tareas de programación con límites de permisos, costo y tiempo.',
+      swift: 'App nativa para Mac con más de 700 pruebas automatizadas.',
+      ollama: 'Modelo local en el mismo Mac: Júpiter sigue funcionando sin internet.',
+      claude: 'Júpiter le delega tareas de programación con límites de permisos, costo y tiempo.',
     },
-    to: '/jarvis',
+    to: '/jupiter',
   },
   {
     id: 'proyectos', name: 'Proyectos en línea', role: 'Sitios y apps reales',

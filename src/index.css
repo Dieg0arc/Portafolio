@@ -1149,7 +1149,7 @@ body {
   .pj-row-year, .pj-row-tech { display: none; }
 }
 
-/* ===== Isla Jarvis (jv-) ===== */
+/* ===== Isla Júpiter (jv-) ===== */
 .jv-lead { margin-top: 1.25rem; }
 .jv-demo { margin-top: clamp(2rem, 4vw, 3rem); }
 .jv-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }

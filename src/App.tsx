@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import StickyNav from './components/StickyNav'
 import Home from './pages/Home'
 import IslandPage from './pages/IslandPage'
@@ -10,7 +10,7 @@ const Habilidades = lazy(() => import('./pages/Habilidades'))
 const Logros = lazy(() => import('./pages/Logros'))
 const Contact = lazy(() => import('./components/Contact'))
 const SobreMi = lazy(() => import('./pages/SobreMi'))
-const Jarvis = lazy(() => import('./pages/Jarvis'))
+const Jupiter = lazy(() => import('./pages/Jupiter'))
 const IslandNight = lazy(() => import('./home/IslandNight'))
 
 // Mientras llega una página: fondo negro (sin parpadeo blanco)
@@ -40,7 +40,8 @@ export default function App() {
       <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/jarvis" element={<Jarvis />} />
+        <Route path="/jupiter" element={<Jupiter />} />
+        <Route path="/jarvis" element={<Navigate to="/jupiter" replace />} />
         <Route path="/sobre-mi" element={<SobreMi />} />
         <Route path="/proyectos" element={<IslandPage id="proyectos"><Proyectos /></IslandPage>} />
         <Route path="/logros" element={<IslandPage id="logros"><Logros /></IslandPage>} />
