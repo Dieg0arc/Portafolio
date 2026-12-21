@@ -20,7 +20,7 @@ export type Island = {
   /** posición del centro de la isla en el mapa (unidades del mundo) */
   map: { x: number; y: number }
   spots?: IslandSpot[]
-  effect?: 'orb' | 'beam'
+  effect?: 'planet' | 'beam'
   /** versión recortada sin fondo para el mapa (con su propio encuadre) */
   cut?: {
     img: string
@@ -106,13 +106,13 @@ export const ISLANDS: Island[] = [
     highlights: ['IA', 'Voz propia', 'Memoria'],
     to: '/jupiter', img: '/islas/jupiter.jpg',
     map: { x: 700, y: 650 },
-    effect: 'orb',
+    effect: 'planet',
     cut: {
       img: '/islas/jupiter-mapa.webp', ax: 0.5, ay: 0.52,
       fx: { x: 41.9, y: 13 },
       spots: [
         {
-          x: 41.9, y: 13, label: 'La esfera', title: 'Júpiter · en línea', typing: true,
+          x: 41.9, y: 13, label: 'El planeta', title: 'Júpiter · en línea', typing: true,
           lines: [
             '> Hola, soy Júpiter.',
             '> Diego me construyó para que lo conozca de verdad.',
@@ -128,7 +128,7 @@ export const ISLANDS: Island[] = [
     },
     spots: [
       {
-        x: 59.2, y: 20.5, label: 'La esfera', title: 'Júpiter · en línea', typing: true,
+        x: 59.2, y: 20.5, label: 'El planeta', title: 'Júpiter · en línea', typing: true,
         lines: [
           '> Hola, soy Júpiter.',
           '> Diego me construyó para que lo conozca de verdad.',

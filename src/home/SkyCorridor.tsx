@@ -333,7 +333,7 @@ export default function SkyCorridor() {
                 style={{ width: g.BW, height: g.BH }}
               >
                 <img src={it.cut?.img ?? it.img} alt="" draggable={false} fetchPriority="low" decoding="async" />
-                {it.effect === 'orb' && <span className="fx-orb" style={fxStyle} aria-hidden="true" />}
+                {it.effect === 'planet' && <span className="fx-planet" style={fxStyle} aria-hidden="true" />}
                 {it.effect === 'beam' && stop === i && <span className="fx-beam" style={fxStyle} aria-hidden="true" />}
                 {stop === i && spots && <IslandSpots spots={spots} />}
               </div>
